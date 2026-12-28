@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AyitiGlobal Market — Clés USB 64 Go, Lecteurs SD & Services Digitaux</title>
+<meta name="theme-color" content="#0F172A">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AyitiGlobal">
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Poppins:wght@700;800;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { sans: ['Inter','sans-serif'], display: ['Poppins','sans-serif'] },
+    colors: {
+      navy: { 950:'#090D16', 900:'#0F172A', 800:'#1E293B', 700:'#334155' },
+      emerald: { 500:'#10B981', 600:'#059669', 700:'#047857', 50:'#ECFDF5' },
+      amber: { 400:'#FBBF24', 500:'#F59E0B', 600:'#D97706', 50:'#FFFBEB' },
+      moncash:'#E60000', natcash:'#0066CC'
+    }
+  }}
+}
+</script>
+<style>
+html{scroll-behavior:smooth;}
+.no-scrollbar::-webkit-scrollbar{display:none;}
+.no-scrollbar{-ms-overflow-style:none;scrollbar-width:none;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+.animate-fade-in{animation:fadeIn .25s ease-out forwards;}
+@media (max-width:767px){body{padding-bottom:4.5rem;}}
+.ad-overlay{position:fixed;inset:0;z-index:9999;background:rgba(9,13,22,.96);display:none;align-items:center;justify-content:center;backdrop-filter:blur(8px);}
+.ad-overlay.show{display:flex;}
+.ad-video{position:relative;width:340px;height:600px;max-width:92vw;max-height:88vh;background:linear-gradient(160deg,#1a1a2e,#16213e,#0f0f1e);border-radius:24px;overflow:hidden;box-shadow:0 0 80px rgba(255,0,80,.6),0 0 0 2px rgba(255,42,109,.3);font-family:'Poppins',sans-serif;font-weight:800;}
+.ad-close{position:absolute;top:10px;left:10px;z-index:200;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;border:1px solid rgba(255,255,255,.3);display:flex;align-items:center;justify-content:center;font-size:18px;cursor:pointer;font-weight:900;}
+.ad-close:hover{background:#ff2a6d;transform:scale(1.1);}
+.ad-skip{position:absolute;bottom:14px;right:14px;z-index:200;background:rgba(0,0,0,.7);color:#fff;padding:8px 16px;border-radius:30px;font-size:12px;font-weight:700;border:1px solid rgba(255,255,255,.3);cursor:pointer;}
+.ad-skip:hover{background:#ff2a6d;border-color:#ff2a6d;}
+.ad-lang{position:absolute;top:10px;right:10px;z-index:200;display:flex;gap:4px;background:rgba(0,0,0,.7);padding:4px;border-radius:24px;border:1px solid rgba(255,255,255,.2);}
+.ad-lang-btn{background:transparent;border:none;color:#fff;font-weight:900;font-size:10px;padding:5px 8px;border-radius:16px;cursor:pointer;font-family:inherit;}
+.ad-lang-btn.active{background:linear-gradient(90deg,#ff2a6d,#ffe066);color:#111;box-shadow:0 0 12px #ff2a6d;}
+.ad-scene{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px;opacity:0;transform:scale(.85);transition:all .45s cubic-bezier(.34,1.56,.64,1);}
+.ad-scene.active{opacity:1;transform:scale(1);}
+.ad-h1{font-size:38px;font-weight:900;color:#fff;line-height:1.05;text-transform:uppercase;letter-spacing:-1px;animation:adBounce .6s infinite alternate;}
+@keyframes adBounce{from{transform:translateY(0);}to{transform:translateY(-6px);}}
+.ad-red{color:#ff2a6d;text-shadow:0 0 20px #ff2a6d;}
+.ad-yellow{color:#ffe066;text-shadow:0 0 20px #ffe066;}
+.ad-cyan{color:#05d9e8;text-shadow:0 0 20px #05d9e8;}
+.ad-sticker{background:#ffe066;color:#111;padding:7px 16px;border-radius:12px;font-size:13px;font-weight:900;transform:rotate(-4deg);box-shadow:0 5px 0 #b8a000,0 8px 16px rgba(0,0,0,.4);margin:6px;animation:adWiggle .8s infinite alternate;}
+@keyframes adWiggle{from{transform:rotate(-4deg) scale(1);}to{transform:rotate(4deg) scale(1.05);}}
+.ad-sticker.pink{background:#ff2a6d;color:#fff;box-shadow:0 5px 0 #a80040;}
+.ad-sticker.cyan{background:#05d9e8;color:#111;box-shadow:0 5px 0 #028a94;}
+.ad-emoji-big{font-size:80px;animation:adSpin 2s infinite linear;margin:6px 0;}
+@keyframes adSpin{from{transform:rotate(-8deg) scale(1);}to{transform:rotate(8deg) scale(1.15);}}
+.ad-reader{width:220px;height:66px;background:linear-gradient(135deg,#fff,#ddd);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.5),0 0 40px #05d9e8;margin:8px;position:relative;animation:adFloat 1s infinite alternate;}
+.ad-reader::after{content:"SD → USB 3.0";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;color:#111;}
+.ad-reader::before{content:"";position:absolute;left:-14px;top:50%;width:16px;height:26px;background:#999;border-radius:3px;transform:translateY(-50%);}
+@keyframes adFloat{from{transform:translateY(-6px) rotate(-2deg);}to{transform:translateY(6px) rotate(2deg);}}
+.ad-progress{width:80%;height:14px;background:#222;border:2px solid #05d9e8;border-radius:10px;overflow:hidden;margin-top:14px;}
+.ad-progress span{display:block;height:100%;background:linear-gradient(90deg,#05d9e8,#ff2a6d);width:0%;animation:adLoad 1s linear forwards;box-shadow:0 0 20px #05d9e8;}
+@keyframes adLoad{to{width:100%;}}
+.ad-newprice{font-size:46px;font-weight:900;color:#ffe066;text-shadow:0 0 30px #ffe066,4px 4px 0 #ff2a6d;animation:adBounce .5s infinite alternate;}
+.ad-price-old{font-size:14px;color:#888;text-decoration:line-through;}
+.ad-cta{background:linear-gradient(90deg,#ff2a6d,#ffe066);color:#111;font-weight:900;padding:12px 26px;border-radius:50px;font-size:15px;margin-top:12px;box-shadow:0 0 30px #ff2a6d;animation:adPulse .7s infinite alternate;text-transform:uppercase;cursor:pointer;border:none;}
+@keyframes adPulse{from{transform:scale(1);}to{transform:scale(1.08);}}
+.ad-bar{position:absolute;bottom:0;left:0;height:4px;background:linear-gradient(90deg,#05d9e8,#ff2a6d,#ffe066);width:0%;animation:adGlobal 12s linear forwards;z-index:100;}
+@keyframes adGlobal{to{width:100%;}}
+.ad-mini-banner{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:9998;background:linear-gradient(90deg,#ff2a6d,#ffe066);color:#111;padding:12px 20px;border-radius:50px;font-weight:900;font-size:13px;box-shadow:0 0 30px rgba(255,42,109,.7);display:none;align-items:center;gap:10px;animation:adPulse .7s infinite alternate;cursor:pointer;font-family:'Inter',sans-serif;}
+.ad-mini-banner.show{display:flex;}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased flex flex-col min-h-screen font-sans">
+
+<div id="toast-container" class="fixed bottom-20 md:bottom-5 right-5 z-[60] flex flex-col gap-2 max-w-sm w-full px-4 pointer-events-none"></div>
+
+<header class="bg-navy-900 text-white sticky top-0 z-40 shadow-xl border-b border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-3">
+    <a href="#" onclick="switchTab('shop'); return false;" class="flex items-center gap-2.5 shrink-0 group">
+      <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-emerald-700 flex items-center justify-center shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition">
+        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+      </div>
+      <div>
+        <span class="font-extrabold text-lg tracking-tight leading-none block text-white">Ayiti<span class="text-emerald-500">Global</span></span>
+        <span class="text-[10px] uppercase tracking-widest text-amber-400 font-bold block mt-0.5">Market</span>
+      </div>
+    </a>
+    <div class="flex items-center gap-1.5 sm:gap-2">
+      <button onclick="switchTab('electronics')" class="hidden md:flex px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-amber-400 bg-amber-500/10 border border-amber-500/30 hover:bg-amber-500/20 transition">Électronique</button>
+      <button onclick="switchTab('digital')" class="hidden md:flex px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 hover:bg-emerald-500/20 transition">Services Digitaux</button>
+      <button onclick="switchTab('orders')" class="hidden md:flex px-2.5 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-200 hover:bg-navy-800 transition">Commandes</button>
+      <button onclick="openAdminModal()" title="Admin" class="p-2 rounded-xl bg-navy-800/80 border border-slate-700 hover:border-amber-400 text-slate-300 hover:text-amber-400 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+      </button>
+      <button onclick="toggleCart(true)" class="relative p-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white transition shadow-lg shadow-emerald-500/20">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span id="cart-count" class="absolute -top-1.5 -right-1.5 bg-amber-500 border-2 border-navy-900 text-navy-950 text-[10px] font-extrabold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>  
+<main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+  <section id="view-shop" class="space-y-8 animate-fade-in">
+    <div class="bg-gradient-to-br from-navy-900 via-navy-800 to-slate-900 rounded-3xl p-6 sm:p-10 text-white relative overflow-hidden shadow-2xl border border-slate-700/50">
+      <div class="relative z-10 max-w-2xl space-y-4">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-semibold"><span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>Haïti • Clés USB 64 Go, Lecteurs SD & Services Digitaux</span>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight font-display">Clés USB 64 Go, Lecteurs SD & Services Digitaux à petit prix.</h1>
+        <p class="text-slate-300 text-sm sm:text-base leading-relaxed">Produits en stock à Haïti + services digitaux instantanés (Top-up jeux, streaming, cartes virtuelles). Paiement MonCash, Natcash ou Carte.</p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button onclick="switchTab('electronics')" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-navy-950 font-bold text-sm shadow-lg transition">Voir les clés & lecteurs</button>
+          <button onclick="switchTab('digital')" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-semibold text-sm shadow-lg transition">Services digitaux</button>
+        </div>
+      </div>
+    </div>
+    <div class="space-y-4">
+      <h2 class="text-xl sm:text-2xl font-bold text-navy-900">Catalogue</h2>
+      <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <section id="view-electronics" class="hidden space-y-6 animate-fade-in">
+    <div class="border-b border-slate-200 pb-4 flex items-center justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-navy-900">Clés USB 64 Go & Lecteurs de Cartes</h2>
+        <p class="text-slate-500 text-sm mt-1">Produits en stock — livraison rapide en Haïti.</p>
+      </div>
+      <button onclick="switchTab('shop')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium transition">← Retour</button>
+    </div>
+    <div id="electronics-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <section id="view-digital" class="hidden space-y-6 animate-fade-in">
+    <div class="border-b border-slate-200 pb-4 flex items-center justify-between gap-4">
+      <div>
+        <h2 class="text-2xl font-bold text-navy-900">Services Digitaux (Livraison instantanée)</h2>
+        <p class="text-slate-500 text-sm mt-1">Top-up jeux, cartes virtuelles et abonnements streaming.</p>
+      </div>
+      <button onclick="switchTab('shop')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium transition">← Retour</button>
+    </div>
+    <div id="digital-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </section>
+
+  <section id="view-orders" class="hidden space-y-6 animate-fade-in">
+    <div class="border-b border-slate-200 pb-4 flex items-center justify-between gap-4">
+      <h2 class="text-2xl font-bold text-navy-900">Mes commandes</h2>
+      <button onclick="switchTab('shop')" class="px-4 py-2 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-sm font-medium transition">← Retour</button>
+    </div>
+    <div id="orders-list" class="space-y-4"></div>
+  </section>
+</main>
+
+<footer class="bg-white border-t border-slate-200 mt-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-slate-500">
+    <p>© 2026 <strong class="text-navy-900">Ayiti<span class="text-emerald-600">Global</span> Market</strong> — Prototype.</p>
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="px-2.5 py-1 rounded-md bg-red-50 text-moncash font-bold text-xs border border-red-100">MonCash</span>
+      <span class="px-2.5 py-1 rounded-md bg-blue-50 text-natcash font-bold text-xs border border-blue-100">Natcash</span>
+      <span class="px-2.5 py-1 rounded-md bg-amber-50 text-amber-600 font-bold text-xs border border-amber-200">Visa / Mastercard</span>
+    </div>
+  </div>
+</footer>
+
+<div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/75 backdrop-blur-sm">
+  <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl relative animate-fade-in">
+    <button onclick="closeDetailModal()" class="absolute top-4 right-4 z-10 bg-white/90 hover:bg-white text-navy-900 rounded-full p-2 shadow">✕</button>
+    <div class="grid grid-cols-1 md:grid-cols-2">
+      <div class="bg-navy-900 aspect-square md:aspect-auto"><img id="detail-img" src="" alt="" class="w-full h-full object-cover"></div>
+      <div class="p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-2.5">
+          <span id="detail-badge" class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-navy-950"></span>
+          <h3 id="detail-name" class="text-xl font-extrabold text-navy-900 leading-tight"></h3>
+          <p id="detail-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+          <ul id="detail-specs" class="text-xs text-slate-500 space-y-1 pt-1 list-disc list-inside"></ul>
+        </div>
+        <div class="pt-3 border-t border-slate-100 space-y-3">
+          <p id="detail-price" class="text-2xl font-extrabold text-emerald-600"></p>
+          <button id="detail-add-btn" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg transition">Ajouter au panier</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="admin-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-navy-950/70 backdrop-blur-sm">
+  <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative animate-fade-in">
+    <button onclick="closeAdminModal()" class="absolute top-5 right-5 text-slate-400 hover:text-navy-900 p-1">✕</button>
+    <h3 class="text-2xl font-bold text-navy-900 mb-4">Admin Propriétaire</h3>
+    <div class="space-y-3">
+      <label class="flex items-center justify-between p-3 rounded-xl border border-slate-200 bg-slate-50">
+        <span class="text-sm font-semibold text-navy-900">Mode Holidays (-15%)</span>
+        <input type="checkbox" onchange="toggleHolidays(this.checked)" class="w-5 h-5 accent-emerald-500">
+      </label>
+      <button onclick="reopenAd()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-pink-500 to-amber-500 text-white font-bold text-sm">▶ Tester la pub</button>
+      <button onclick="resetData()" class="w-full py-2.5 rounded-xl bg-red-500 hover:bg-red-600 text-white font-bold text-sm">🗑 Réinitialiser</button>
+    </div>
+  </div>
+</div>
+
+<div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden"></div>
+<aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+  <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-navy-900 text-white">
+    <h3 class="text-lg font-bold">Mon Panier</h3>
+    <button onclick="toggleCart(false)" class="p-1.5 rounded-lg text-slate-400 hover:bg-navy-800">✕</button>
+  </div>
+  <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+  <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-4">
+    <div class="flex justify-between items-center text-base font-bold text-navy-900">
+      <span>Total</span>
+      <span id="cart-total" class="text-emerald-600 text-lg">0 HTG</span>
+    </div>
+    <div class="grid grid-cols-1 gap-2">
+      <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer"><input type="radio" name="payment" value="MonCash" checked class="accent-emerald-500"><span class="text-sm font-bold text-moncash">MonCash</span></label>
+      <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer"><input type="radio" name="payment" value="Natcash" class="accent-emerald-500"><span class="text-sm font-bold text-natcash">Natcash</span></label>
+      <label class="flex items-center justify-between p-2.5 rounded-xl border border-slate-200 bg-white cursor-pointer"><input type="radio" name="payment" value="Carte" class="accent-emerald-500"><span class="text-sm font-bold text-navy-900">Carte / Apple Pay</span></label>
+    </div>
+    <button onclick="processCheckout()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold text-sm shadow-lg transition">Confirmer & Payer</button>
+  </div>
+</aside>
+
+<div class="ad-overlay" id="adOverlay">
+  <div class="ad-video">
+    <button class="ad-close" onclick="closeAd()">✕</button>
+    <button class="ad-skip" id="adSkip" onclick="closeAd()" style="display:none;">Passer ▸</button>
+    <div class="ad-lang">
+      <button class="ad-lang-btn active" data-adlang="fr">FR</button>
+      <button class="ad-lang-btn" data-adlang="ht">HT</button>
+      <button class="ad-lang-btn" data-adlang="en">EN</button>
+      <button class="ad-lang-btn" data-adlang="es">ES</button>
+    </div>
+    <div class="ad-scene active" data-time="0">
+      <div class="ad-emoji-big">📷</div>
+      <div class="ad-h1" data-adkey="hook">TA CARTE SD<br>EST <span class="ad-red">PLEINE</span> ?</div>
+      <div class="ad-sticker pink" data-adkey="hookSub">Photos · Vidéos · Drone</div>
+    </div>
+    <div class="ad-scene" data-time="1500">
+      <div class="ad-h1 ad-yellow" data-adkey="pain">PAS DE<br>LECTEUR <span class="ad-red">SD</span> ?</div>
+      <div class="ad-emoji-big" style="font-size:60px;">😩</div>
+      <div class="ad-sticker" data-adkey="painSub">Tu galères pour vider ta carte ?</div>
+    </div>
+    <div class="ad-scene" data-time="3000">
+      <div class="ad-sticker cyan" data-adkey="solutionTag">LA SOLUTION !</div>
+      <div class="ad-reader"></div>
+      <div class="ad-h1" style="font-size:18px;margin-top:6px;" data-adkey="solutionTitle">Lecteur SD → USB 3.0</div>
+    </div>
+    <div class="ad-scene" data-time="4500">
+      <div class="ad-h1 ad-cyan" style="font-size:38px;">USB 3.0</div>
+      <div class="ad-h1" style="font-size:22px;" data-adkey="speed">TRANSFERT <span class="ad-yellow">ULTRA RAPIDE</span> ⚡</div>
+      <div class="ad-progress"><span></span></div>
+      <div class="ad-sticker" style="margin-top:10px;" data-adkey="speedSub">Sur ton PC 💻</div>
+    </div>
+    <div class="ad-scene" data-time="6000">
+      <div class="ad-h1" style="font-size:32px;" data-adkey="benefits">PHOTOS<br>VIDÉOS<br>DOCS</div>
+      <div class="ad-h1 ad-red" style="font-size:26px;" data-adkey="benefitsSub">TOUT SUR TON PC !</div>
+    </div>
+    <div class="ad-scene" data-time="7500">
+      <div class="ad-sticker cyan" data-adkey="proofSub">Compatible SD & MicroSD</div>
+      <div class="ad-h1" style="font-size:22px;margin-top:8px;" data-adkey="proof">PARFAIT POUR<br><span class="ad-yellow">PHOTOGRAPHES · DRONES</span></div>
+    </div>
+    <div class="ad-scene" data-time="9000">
+      <div class="ad-h1" style="font-size:26px;" data-adkey="offer">OFFRE <span class="ad-red">SPÉCIALE</span></div>
+      <div class="ad-price-old">2 500 Gdes</div>
+      <div class="ad-newprice">1 500 Gdes</div>
+      <div class="ad-sticker pink" data-adkey="save">ÉCONOMISE 1 000 Gdes !</div>
+    </div>
+    <div class="ad-scene" data-time="10500">
+      <div class="ad-h1 ad-yellow" style="font-size:32px;" data-adkey="cta">COMMANDE<br>MAINTENANT</div>
+      <div class="ad-emoji-big" style="font-size:65px;">🛒</div>
+      <button class="ad-cta" onclick="goToProduct()" data-adkey="ctaBtn">🛒 Voir l'offre</button>
+      <p style="color:#aaa;font-size:12px;margin-top:8px;" data-adkey="ctaSub">Stock limité ⏰</p>
+    </div>
+    <div class="ad-bar"></div>
+  </div>
+</div>
+<div class="ad-mini-banner" id="adMiniBanner" onclick="reopenAd()">
+  <span>🔥</span><span data-adkey="miniBanner">Offre spéciale : Clé-Lecteur USB 1500 HTG</span>
+</div>
+<script>
+let currentCurrency='HTG', currentCategory='all', searchQuery='';
+let cart=[], orders=[], holidaysMode=false;
+let rates={USD:1, HTG:132, EUR:0.92};
+
+const products = [
+  {id:706,cat:'electronique',name:"Clé-Lecteur USB 3.0 / USB-C pour Carte Mémoire (64 Go incluse)",priceHTG:1500,priceUSD:1500/132,img:"images/lecteur-usb-706.jpg",badge:"En stock",compat:"Compatible microSD / SD",desc:"Adaptateur USB et USB-C ultra-rapide livré avec une carte mémoire microSD 64 Go prête à l'emploi pour téléphone, caméra ou PC.",specs:["Prix : 1 500 HTG","Carte microSD 64 Go incluse","Slots microSD & SD","Double port USB-A + USB-C"]},
+  {id:707,cat:'electronique',name:"Adaptateur Compact USB-C Lecteur Carte Mémoire (Support 64 Go)",priceHTG:1500,priceUSD:1500/132,img:"images/adaptateur-707.jpg",badge:"En stock",compat:"Compatible microSD / SD",desc:"Lecteur de carte mémoire compact qui transforme n'importe quelle carte microSD ou SD 64 Go en clé USB instantanée.",specs:["Prix : 1 500 HTG","Supporte microSD / SD 64 Go","Plug & Play","Windows, Mac & Android"]},
+  {id:703,cat:'electronique',name:"Clé USB 64 Go Métal Anti-choc",priceUSD:8.5,img:"images/cle-usb-703.jpg",badge:"En stock",desc:"Coque métallique robuste et résistante à l'eau pour transporter tous vos fichiers 64 Go sans souci.",specs:["Capacité : 64 Go","Boîtier métal anti-choc","USB 3.2 rétrocompatible"]},
+  {id:705,cat:'electronique',name:"Clé Double Connecteur USB-C & USB-A (64 Go OTG)",priceUSD:11.5,img:"images/cle-otg-705.jpg",badge:"En stock",desc:"Transférez facilement vos photos et vidéos entre votre smartphone Android/iPhone 15+ et votre ordinateur.",specs:["Capacité : 64 Go OTG","Double embout USB-C + USB-A","Sans câble ni adaptateur"]},
+  {id:201,cat:'digital',name:"Pack 100 Diamants Jeux Vidéo",priceUSD:1.2,img:"images/diamants-201.jpg",badge:"Instantané",desc:"Recharge rapide de diamants pour jeux mobiles populaires. Livraison instantanée.",specs:["100 Diamants + bonus","Par ID joueur","Sans mot de passe"]},
+  {id:202,cat:'digital',name:"Pack 520 Pièces / Crédits Gaming",priceUSD:5,img:"images/pieces-202.jpg",badge:"Instantané",desc:"Idéal pour acheter des skins, passes de combat ou améliorations en jeu.",specs:["520 Pièces","Compatible mobile & PC"]},
+  {id:203,cat:'digital',name:"Pass Mensuel Gaming & Crédits",priceUSD:8,img:"images/pass-gaming-203.jpg",badge:"Instantané",desc:"Avantages et bonus quotidiens pendant 30 jours pour vos jeux préférés.",specs:["Durée : 30 jours","Livraison par ID joueur","Sans renouvellement forcé"]},
+  {id:301,cat:'digital',name:"Carte Virtuelle Prépayée (Rechargeable)",priceUSD:10,img:"images/carte-virtuelle-301.jpg",badge:"Instantané",desc:"Carte prépayée pour achats en ligne en toute sécurité avec plafond maîtrisé.",specs:["Montant flexible","Contrôle de budget","Usage international"]},
+  {id:401,cat:'digital',name:"Abonnement Streaming HD (1 Mois)",priceUSD:5,img:"images/streaming-401.jpg",badge:"Instantané",desc:"Profitez de films, séries et musiques sans engagement annuel. Résiliable en un clic.",specs:["Sans engagement","Qualité HD","Rappel avant renouvellement"]}
+];
+
+function getBaseUSD(item){
+  if(item && typeof item.priceHTG==='number') return item.priceHTG / rates.HTG;
+  return item ? item.priceUSD : 0;
+}
+function formatPrice(baseUSD, holidays=false){
+  let usdVal = baseUSD * (1 + 3/100);
+  if(holidaysMode && holidays) usdVal *= 0.85;
+  const converted = usdVal * rates[currentCurrency];
+  if(currentCurrency==='HTG') return Math.round(converted).toLocaleString('fr-FR') + ' HTG';
+  if(currentCurrency==='USD') return '$' + converted.toFixed(2);
+  return converted.toFixed(2) + ' €';
+}
+function changeCurrency(curr){ currentCurrency=curr; renderAll(); }
+
+function switchTab(tab){
+  const views = ['shop','electronics','digital','orders'];
+  views.forEach(v => {
+    const el = document.getElementById('view-'+v);
+    if(el) el.classList.toggle('hidden', v !== tab);
+  });
+  if(tab==='electronics') renderElectronics();
+  if(tab==='digital') renderDigital();
+  if(tab==='orders') renderOrders();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function productCard(p){
+  const price = formatPrice(getBaseUSD(p), holidaysMode && p.cat==='electronique');
+  return `
+  <article class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-xl hover:border-emerald-500/40 transition flex flex-col">
+    <div class="relative aspect-[3/2] bg-navy-900 overflow-hidden cursor-pointer" onclick="openDetailModal(${p.id})">
+      <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover hover:scale-105 transition duration-500" onerror="this.src='https://placehold.co/600x400/0F172A/10B981?text=${encodeURIComponent(p.name)}'">
+      <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-400 text-navy-950 shadow">${p.badge}</span>
+    </div>
+    <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+      <div>
+        ${p.compat ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 mb-2 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-bold">${p.compat}</span>` : ''}
+        <h3 class="font-bold text-navy-900 text-base leading-snug cursor-pointer hover:text-emerald-600" onclick="openDetailModal(${p.id})">${p.name}</h3>
+        <p class="text-xl font-extrabold text-emerald-600 mt-1.5">${price}</p>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="openDetailModal(${p.id})" class="px-3 py-2.5 rounded-xl border border-slate-200 hover:border-navy-900 text-navy-900 text-xs font-semibold transition">Détails</button>
+        <button onclick="addToCart(${p.id})" class="flex-1 py-2.5 rounded-xl bg-navy-900 hover:bg-emerald-500 text-white text-sm font-semibold transition">+ Ajouter</button>
+      </div>
+    </div>
+  </article>`;
+}
+
+function renderProducts(){
+  const grid = document.getElementById('products-grid');
+  if(!grid) return;
+  let list = products.filter(p => {
+    const mCat = currentCategory==='all' || p.cat===currentCategory;
+    const mSearch = !searchQuery || p.name.toLowerCase().includes(searchQuery);
+    return mCat && mSearch;
+  });
+  grid.innerHTML = list.map(productCard).join('') || `<p class="col-span-full text-center text-slate-500 py-10">Aucun produit.</p>`;
+}
+function renderElectronics(){
+  const grid = document.getElementById('electronics-grid');
+  if(!grid) return;
+  grid.innerHTML = products.filter(p=>p.cat==='electronique').map(productCard).join('');
+}
+function renderDigital(){
+  const grid = document.getElementById('digital-grid');
+  if(!grid) return;
+  grid.innerHTML = products.filter(p=>p.cat==='digital').map(productCard).join('');
+}
+function renderAll(){ renderProducts(); renderElectronics(); renderDigital(); renderOrders(); }
+
+function openDetailModal(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  document.getElementById('detail-img').src = p.img;
+  document.getElementById('detail-badge').textContent = p.badge;
+  document.getElementById('detail-name').textContent = p.name;
+  document.getElementById('detail-desc').textContent = p.desc || '';
+  document.getElementById('detail-specs').innerHTML = (p.specs||[]).map(s=>`<li>${s}</li>`).join('');
+  document.getElementById('detail-price').textContent = formatPrice(getBaseUSD(p), holidaysMode && p.cat==='electronique');
+  document.getElementById('detail-add-btn').onclick = () => { addToCart(p.id); closeDetailModal(); };
+  const m = document.getElementById('detail-modal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeDetailModal(){
+  const m = document.getElementById('detail-modal');
+  m.classList.add('hidden'); m.classList.remove('flex');
+}
+
+function toggleCart(open){
+  document.getElementById('cart-overlay').classList.toggle('hidden', !open);
+  document.getElementById('cart-drawer').classList.toggle('translate-x-full', !open);
+}
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  if(!p) return;
+  cart.push({...p, cartId:Date.now()+Math.random()});
+  document.getElementById('cart-count').textContent = cart.length;
+  renderCart();
+  showToast(`"${p.name}" ajouté au panier`);
+}
+function removeFromCart(cartId){
+  cart = cart.filter(i=>i.cartId!==cartId);
+  document.getElementById('cart-count').textContent = cart.length;
+  renderCart();
+}
+function renderCart(){
+  const c = document.getElementById('cart-items');
+  if(!c) return;
+  if(cart.length===0){
+    c.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">Votre panier est vide.</div>`;
+    document.getElementById('cart-total').textContent = formatPrice(0);
+    return;
+  }
+  const totalBase = cart.reduce((s,i)=>s+getBaseUSD(i),0);
+  document.getElementById('cart-total').textContent = formatPrice(totalBase);
+  c.innerHTML = cart.map(i=>`
+    <div class="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50 border border-slate-100">
+      <div>
+        <p class="font-semibold text-sm text-navy-900">${i.name}</p>
+        <p class="text-xs font-bold text-emerald-600 mt-0.5">${formatPrice(getBaseUSD(i))}</p>
+      </div>
+      <button onclick="removeFromCart(${i.cartId})" class="text-slate-400 hover:text-red-500 p-1">🗑</button>
+    </div>`).join('');
+}
+
+function processCheckout(){
+  if(cart.length===0) return showToast("Panier vide.");
+  const method = document.querySelector('input[name="payment"]:checked').value;
+  const totalBase = cart.reduce((s,i)=>s+getBaseUSD(i),0);
+  orders.unshift({
+    id:"AG-"+Math.floor(1000+Math.random()*9000),
+    title: cart.length===1 ? cart[0].name : `${cart[0].name} (+${cart.length-1})`,
+    priceUSD: totalBase, method, status:"active", date:"À l'instant"
+  });
+  cart=[]; document.getElementById('cart-count').textContent=0;
+  renderCart(); toggleCart(false);
+  showToast(`Paiement simulé via ${method} (${formatPrice(totalBase)}) !`);
+  switchTab('orders');
+}
+function renderOrders(){
+  const list = document.getElementById('orders-list');
+  if(!list) return;
+  if(orders.length===0){
+    list.innerHTML = `<p class="text-slate-500 text-sm">Aucune commande pour le moment.</p>`;
+    return;
+  }
+  list.innerHTML = orders.map(o=>`
+    <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm flex justify-between gap-4">
+      <div>
+        <div class="flex gap-2 items-center text-xs">
+          <span class="font-bold text-slate-400">#${o.id}</span>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Confirmé</span>
+          <span class="text-slate-400">• ${o.date}</span>
+        </div>
+        <h4 class="font-bold text-navy-900 mt-1">${o.title}</h4>
+        <p class="text-xs text-slate-500">Via <strong>${o.method}</strong> • <span class="font-bold text-emerald-600">${formatPrice(o.priceUSD)}</span></p>
+      </div>
+    </div>`).join('');
+}
+
+function showToast(msg){
+  const c = document.getElementById('toast-container');
+  const t = document.createElement('div');
+  t.className = "bg-navy-900 text-white text-sm px-4 py-2.5 rounded-xl shadow-lg animate-fade-in pointer-events-auto";
+  t.textContent = msg;
+  c.appendChild(t);
+  setTimeout(()=>t.remove(), 3000);
+}
+
+function openAdminModal(){ const m=document.getElementById('admin-modal'); m.classList.remove('hidden'); m.classList.add('flex'); }
+function closeAdminModal(){ const m=document.getElementById('admin-modal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+function toggleHolidays(on){ holidaysMode=on; renderAll(); showToast(on?"Mode Holidays activé (-15%)":"Mode Holidays désactivé"); }
+function resetData(){ localStorage.clear(); cart=[]; orders=[]; document.getElementById('cart-count').textContent=0; renderAll(); closeAdminModal(); showToast("Données réinitialisées"); }
+
+const adTranslations = {
+  fr:{hook:'TA CARTE SD<br>EST <span class="ad-red">PLEINE</span> ?',hookSub:'Photos · Vidéos · Drone',pain:'PAS DE<br>LECTEUR <span class="ad-red">SD</span> ?',painSub:'Tu galères pour vider ta carte ?',solutionTag:'LA SOLUTION !',solutionTitle:'Lecteur SD → USB 3.0',speed:'TRANSFERT <span class="ad-yellow">ULTRA RAPIDE</span> ⚡',speedSub:'Sur ton PC 💻',benefits:'PHOTOS<br>VIDÉOS<br>DOCS',benefitsSub:'TOUT SUR TON PC !',proof:'PARFAIT POUR<br><span class="ad-yellow">PHOTOGRAPHES · DRONES</span>',proofSub:'Compatible SD & MicroSD',offer:'OFFRE <span class="ad-red">SPÉCIALE</span>',save:'ÉCONOMISE 1 000 Gdes !',cta:'COMMANDE<br>MAINTENANT',ctaBtn:"🛒 Voir l'offre",ctaSub:'Stock limité ⏰',miniBanner:'Offre spéciale : Clé-Lecteur USB 1500 HTG'},
+  ht:{hook:'KAT SD OU<br><span class="ad-red">PLEN</span> ?',hookSub:'Foto · Videyo · Drone',pain:'PA GEN<br>LEKTÈ <span class="ad-red">SD</span> ?',painSub:'Ou fatige pou vide kat ou ?',solutionTag:'SOLISYON AN !',solutionTitle:'Lektè SD → USB 3.0',speed:'TRANSFÈ <span class="ad-yellow">TÈLMAN RAPID</span> ⚡',speedSub:'Sou PC ou 💻',benefits:'FOTO<br>VIDEYO<br>DOKIMAN',benefitsSub:'TOUT SOU PC OU !',proof:'PÈFÈK POU<br><span class="ad-yellow">FOTOGRAF · DRONE</span>',proofSub:'Kompatib SD & MicroSD',offer:'OFÈ <span class="ad-red">ESPEYAL</span>',save:'EPANYE 1 000 Gdes !',cta:'KÒMANDE<br>KOUNYE A',ctaBtn:'🛒 Wè ofè a',ctaSub:'Stòk limite ⏰',miniBanner:'Ofè espeyal : Lektè USB 1500 HTG'},
+  en:{hook:'YOUR SD CARD<br>IS <span class="ad-red">FULL</span> ?',hookSub:'Photos · Videos · Drone',pain:'NO SD<br>READER ?',painSub:'Struggling to empty your card?',solutionTag:'THE SOLUTION !',solutionTitle:'SD → USB 3.0 Reader',speed:'TRANSFER <span class="ad-yellow">ULTRA FAST</span> ⚡',speedSub:'On your PC 💻',benefits:'PHOTOS<br>VIDEOS<br>DOCS',benefitsSub:'ALL ON YOUR PC !',proof:'PERFECT FOR<br><span class="ad-yellow">PHOTOGRAPHERS · DRONES</span>',proofSub:'SD & MicroSD compatible',offer:'SPECIAL <span class="ad-red">OFFER</span>',save:'SAVE 1 000 Gdes !',cta:'ORDER<br>NOW',ctaBtn:'🛒 See the deal',ctaSub:'Limited stock ⏰',miniBanner:'Special offer: USB Card Reader 1500 HTG'},
+  es:{hook:'¿TU TARJETA SD<br>ESTÁ <span class="ad-red">LLENA</span>?',hookSub:'Fotos · Videos · Dron',pain:'¿SIN LECTOR<br><span class="ad-red">SD</span>?',painSub:'¿Te cuesta vaciar tu tarjeta?',solutionTag:'¡LA SOLUCIÓN!',solutionTitle:'Lector SD → USB 3.0',speed:'TRANSFERENCIA <span class="ad-yellow">ULTRA RÁPIDA</span> ⚡',speedSub:'En tu PC 💻',benefits:'FOTOS<br>VIDEOS<br>DOCS',benefitsSub:'¡TODO EN TU PC!',proof:'PERFECTO PARA<br><span class="ad-yellow">FOTÓGRAFOS · DRONES</span>',proofSub:'Compatible SD & MicroSD',offer:'OFERTA <span class="ad-red">ESPECIAL</span>',save:'¡AHORRA 1 000 Gdes!',cta:'PIDE<br>AHORA',ctaBtn:'🛒 Ver oferta',ctaSub:'Stock limitado ⏰',miniBanner:'Oferta especial: Lector USB 1500 HTG'}
+};
+let adTimers=[];
+const adScenes = document.querySelectorAll('.ad-scene');
+const adTimes=[0,1500,3000,4500,6000,7500,9000,10500];
+function startAd(){
+  adTimers.forEach(t=>clearTimeout(t)); adTimers=[];
+  adScenes.forEach(s=>s.classList.remove('active'));
+  const bar=document.querySelector('.ad-bar'); if(bar){bar.style.animation='none'; void bar.offsetWidth; bar.style.animation='adGlobal 12s linear forwards';}
+  setTimeout(()=>{const s=document.getElementById('adSkip'); if(s) s.style.display='block';},3000);
+  adScenes.forEach((s,i)=>{const t=setTimeout(()=>{adScenes.forEach(x=>x.classList.remove('active')); s.classList.add('active');},adTimes[i]); adTimers.push(t);});
+  adTimers.push(setTimeout(()=>startAd(),12000));
+}
+function applyAdLanguage(lang){
+  const t=adTranslations[lang]; if(!t) return;
+  document.querySelectorAll('[data-adkey]').forEach(el=>{const k=el.getAttribute('data-adkey'); if(t[k]) el.innerHTML=t[k];});
+  document.querySelectorAll('.ad-lang-btn').forEach(b=>b.classList.toggle('active', b.dataset.adlang===lang));
+  startAd();
+}
+function openAd(){ document.getElementById('adOverlay').classList.add('show'); startAd(); }
+function closeAd(){ document.getElementById('adOverlay').classList.remove('show'); adTimers.forEach(t=>clearTimeout(t)); adTimers=[]; document.getElementById('adMiniBanner').classList.add('show'); }
+function reopenAd(){ document.getElementById('adMiniBanner').classList.remove('show'); openAd(); }
+function goToProduct(){ closeAd(); switchTab('electronics'); setTimeout(()=>openDetailModal(706), 300); }
+document.querySelectorAll('.ad-lang-btn').forEach(b=>b.addEventListener('click', ()=>applyAdLanguage(b.dataset.adlang)));
+
+window.addEventListener('DOMContentLoaded', ()=>{
+  renderAll();
+  if(!sessionStorage.getItem('adShown')){
+    setTimeout(()=>{ openAd(); sessionStorage.setItem('adShown','1'); }, 1500);
+  } else {
+    setTimeout(()=>document.getElementById('adMiniBanner').classList.add('show'), 1000);
+  }
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+    
